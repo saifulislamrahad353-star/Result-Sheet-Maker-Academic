@@ -1,4 +1,4 @@
-const C='result-card-v2';
+const C='result-card-v3';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // আগে ইন্টারনেট থেকে, না পেলে সেভ করা কপি থেকে
