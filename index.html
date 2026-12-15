@@ -137,13 +137,13 @@ const art=new Image();art.src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAA
 function podium(c,top){
   const x=30,w=440,k=w/1671,y=108;
   c.save();c.shadowColor='rgba(13,51,38,.28)';c.shadowBlur=36;c.shadowOffsetY=12;
-  box(c,18,107,464,278,16,'#fff');c.restore();
-  c.drawImage(art,x,y,w,w*art.height/art.width);
+  box(c,18,106,464,232,14,'#fff');c.restore();
+  c.drawImage(art,0,0,art.width,815*art.width/1671,x,y,w,815*k*.9);
   [[265,766,400],[836,739,520],[1410,770,395]].forEach(([cx,cy,bw],i)=>{
     const p=top[i];if(!p)return;const px=x+cx*k;
-    text(c,p.name,px,y+cy*k,16,'#14285a',bw*k-6,'center',700);
-    text(c,p.college,px,361,13,'#3d5c4e',142,'center',500);
-    text(c,p.mark+' marks'+(p.pos===i+1?'':' (Position '+p.pos+')'),px,377,14,'#0f6b47',142,'center',700);
+    text(c,p.name,px,y+cy*k*.9,16,'#14285a',bw*k-6,'center',700);
+    text(c,p.college,px,312,13,'#3d5c4e',142,'center',500);
+    text(c,p.mark+' marks'+(p.pos===i+1?'':' (Position '+p.pos+')'),px,328,14,'#0f6b47',142,'center',700);
   });
 }
 
@@ -151,23 +151,26 @@ function table(c,list,y){
   box(c,16,y,468,30,8,'#0f6b47');
   [['Name & College',28,'left'],['Marks',390,'center'],['Position',450,'center']]
     .forEach(([t,x,al])=>text(c,t,x,y+15,15,'#fff',140,al));
-  const tints=['#e3f6ec','#f1f9e4','#d9f2e6','#eefbf3','#e2f5f1'];
+  const bars=['#0f6b47','#14b8a6','#84cc16','#f59e0b'];
   list.forEach((p,i)=>{
     const ry=y+34+i*52, m=ry+24;
-    c.save();c.shadowColor='rgba(13,51,38,.2)';c.shadowBlur=10;c.shadowOffsetY=5;
-    box(c,16,ry,468,48,9,tints[i%5]);c.restore();
-    text(c,p.name,28,m-10,18,'#10291f',325,'left',700);
-    text(c,p.college,28,m+12,14,'#3d5c4e',325,'left',500);
-    text(c,String(p.mark),390,m,21,'#10291f',48,'center',700);
-    text(c,String(p.pos),450,m,21,'#0f6b47',48,'center',700);
+    c.save();c.shadowColor='rgba(13,51,38,.18)';c.shadowBlur=12;c.shadowOffsetY=4;
+    box(c,16,ry,468,48,11,bars[i%4]);c.restore();
+    box(c,22,ry,462,48,[7,11,11,7],'#fff');
+    text(c,p.name,34,m-10,18,'#10291f',320,'left',700);
+    text(c,p.college,34,m+12,14,'#5a7569',320,'left',500);
+    box(c,366,m-15,48,30,15,'#d9f2e6');
+    text(c,String(p.mark),390,m,19,'#0f6b47',40,'center',700);
+    c.beginPath();c.arc(450,m,17,0,7);c.fillStyle=grad(c,433,m-17,467,m+17,'#0f6b47','#1fa36c');c.fill();
+    text(c,String(p.pos),450,m,17,'#fff',30,'center',700);
   });
 }
 
 async function draw(){
   await art.decode().catch(()=>{});
   await Promise.all([500,600,700].map(w=>document.fonts.load(`${w} 16px 'Hind Siliguri'`,'অA'))).catch(()=>{});
-  const list=ranked(), pages=[list.slice(0,8)];
-  for(let i=8;i<list.length;i+=10)pages.push(list.slice(i,i+10));
+  const list=ranked(), pages=[list.slice(0,9)];
+  for(let i=9;i<list.length;i+=10)pages.push(list.slice(i,i+10));
   $('out').replaceChildren();
   if(!list.length){$('out').textContent='কোনো ফলাফল পাওয়া যায়নি। কলামগুলো ঠিক আছে কিনা দেখুন।';return}
   pages.forEach((part,n)=>{
@@ -180,7 +183,7 @@ async function draw(){
     text(c,$('subject').value,250,71,24,'#eefbf3',460);
     if(n===0){
       podium(c,part.slice(0,3));
-      if(part.length>3)table(c,part.slice(3),388);
+      if(part.length>3)table(c,part.slice(3),344);
     }else table(c,part,116);
     text(c,`Page ${n+1} of ${pages.length}`,250,690,10,'#7a998a',200);
     $('out').append(cv);
