@@ -59,6 +59,14 @@ h1{font-size:46px}header p{font-size:21px}
 header .logo{width:96px;height:96px;line-height:96px;font-size:56px}
 .dev{font-size:18px}
 canvas{max-width:680px;margin-left:auto;margin-right:auto}
+/* colourful fields */
+#drop{background:linear-gradient(135deg,#e3f7ec,#e4f6f8 55%,#fff6db)}
+#drop::before{content:'📄';display:block;font-size:34px}
+#exam,#dd summary,#subject{border-width:1px 1px 1px 7px}
+#exam{background:#eefaf3;border-color:#127a52}
+#dd summary{background:#e9f8f8;border-color:#14b8a6}
+#subject{background:#fff8e1;border-color:#f59e0b}
+.steps div{background:#fff8e1}.steps div:nth-child(2){background:#e9f8f8}.steps div:nth-child(3){background:#f3fbe4}
 </style>
 </head>
 <body>
@@ -99,7 +107,7 @@ $('file').onchange=async e=>{
   }catch(err){alert('ফাইলটি পড়া যায়নি। Google Sheet থেকে .xlsx বা .csv ডাউনলোড করে দিন।');return}
   [['cName',/name|নাম/i],['cCollege',/college|কলেজ|institut/i],['cMark',/score|mark|নম্বর|স্কোর/i]].forEach(([id,re])=>{
     $(id).replaceChildren(...heads.map((h,i)=>new Option(h,i)));
-    let i=heads.findIndex(h=>re.test(h)&&!(id==='cName'&&/college|কলেজ/i.test(h)));
+    let i=heads.findIndex(h=>re.test(h)&&!/user ?name|e-?mail/i.test(h)&&!(id==='cName'&&/college|কলেজ/i.test(h)));
     $(id).value=Math.max(i,0);
   });
   $('opts').hidden=false; draw();
