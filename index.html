@@ -172,16 +172,16 @@ function table(c,list,y){
   c.save();c.shadowColor='rgba(13,51,38,.22)';c.shadowBlur=16;c.shadowOffsetY=6;
   box(c,16,y,468,h,12,'#fff');c.restore();
   box(c,16,y,468,30,[12,12,0,0],'#0d3326');
-  [['Rank',45],['Name & College',245],['Marks',449]].forEach(([t,x])=>text(c,t,x,y+15,14,'#fff',200));
+  [['Name & College',175],['Marks',377],['Rank',449]].forEach(([t,x])=>text(c,t,x,y+15,14,'#fff',200));
   list.forEach((p,i)=>{
     const ry=y+30+i*50,m=ry+25,end=i===list.length-1?12:0;
-    box(c,16,ry,58,50,[0,0,0,end],i%2?'#d9f2e6':'#c6ebd8');
-    box(c,414,ry,70,50,[0,0,end,0],i%2?'#fff4d1':'#ffedb3');
+    box(c,414,ry,70,50,[0,0,end,0],i%2?'#d9f2e6':'#c6ebd8');
+    box(c,340,ry,74,50,0,i%2?'#fff4d1':'#ffedb3');
     c.fillStyle='#cfe3d9';c.fillRect(16,ry,468,1);
-    text(c,String(p.pos),45,m,19,'#0f6b47',48,'center',700);
-    full(c,p.name,86,m-9,17,'#10291f',318,'left',700);
-    full(c,p.college,86,m+13,13,'#5a7569',318,'left',500);
-    text(c,String(p.mark),449,m,22,'#7a4b00',62,'center',700);
+    text(c,String(p.pos),449,m,19,'#0f6b47',48,'center',700);
+    full(c,p.name,30,m-9,17,'#10291f',300,'left',700);
+    full(c,p.college,30,m+13,13,'#5a7569',300,'left',500);
+    text(c,String(p.mark),377,m,22,'#7a4b00',62,'center',700);
   });
 }
 
@@ -197,7 +197,7 @@ async function draw(){
     const c=cv.getContext('2d');c.scale(3,3);
     c.fillStyle='#ffffff';c.fillRect(0,0,500,700);
     c.fillStyle=grad(c,0,0,500,100,'#0f6b47','#1fa36c');c.fillRect(0,0,500,96);
-    c.fillStyle='#fbbf24';c.fillRect(0,96,500,5);
+    c.fillStyle='#0d3326';c.fillRect(0,96,500,5);
     text(c,$('exam').value,250,33,32,'#fff',460,'center',700);
     text(c,$('subject').value,250,71,24,'#eefbf3',460);
     if(n===0){
