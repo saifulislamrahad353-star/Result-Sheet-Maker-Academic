@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>রেজাল্ট কার্ড মেকার</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f6b47">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -67,10 +70,34 @@ canvas{max-width:680px;margin-left:auto;margin-right:auto}
 #dd summary{background:#e9f8f8;border-color:#14b8a6}
 #subject{background:#fff8e1;border-color:#f59e0b}
 .steps div{background:#fff8e1}.steps div:nth-child(2){background:#e9f8f8}.steps div:nth-child(3){background:#f3fbe4}
+#rm{margin-top:14px}#rm summary{cursor:pointer;padding:12px 14px;border:1px solid #f3b4b4;border-left-width:7px;border-radius:9px;background:#fff0f0;font-weight:600}
+#find{margin:8px 0}#people{max-height:300px;overflow:auto}#people label{margin:0;padding:6px;font-weight:500;border-bottom:1px solid #e3eee8}
+.page{position:relative;max-width:680px;margin:18px auto 0}.page canvas{margin:0}
+.page .tick{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;margin:0;padding:0;cursor:pointer;accent-color:#d93025}
+#install{width:auto;margin-top:12px;padding:10px 22px;border-radius:99px;background:#fbbf24;color:#10291f}
+/* phone only */
+@media(max-width:600px){
+body{font-size:15px;overflow-x:hidden}
+header{padding:16px 12px 80px;border-radius:0 0 24px 24px}
+header .logo{width:52px;height:52px;line-height:52px;font-size:30px;border-radius:15px;margin-bottom:6px}
+h1{font-size:25px}header p{font-size:13px}
+header i{display:none}
+.dev{font-size:11px;padding:7px 12px;margin-top:8px;margin-bottom:0}
+#install{font-size:13px;padding:7px 16px;margin-top:8px}
+main{padding:0 10px;margin-bottom:24px}
+.panel{padding:12px}
+#drop{padding:16px 8px}#drop b{font-size:18px}#drop::before{font-size:24px}
+label{margin-top:8px}
+input,select,button,#dd summary{padding:8px 10px}
+#subs{grid-template-columns:1fr 1fr}#subs label{font-size:12px;padding:5px 6px}
+.steps{gap:6px;flex-wrap:nowrap;margin:10px 0}
+.steps div{flex:1 1 0;min-width:0;padding:8px 6px;font-size:11px;line-height:1.35;text-align:center}
+.page{margin-top:12px}.page .tick{width:14px;height:14px}
+}
 </style>
 </head>
 <body>
-<header><i>🏆</i><i>🎓</i><i>📚</i><i>⭐</i><div class="logo">🏅</div><h1>রেজাল্ট কার্ড মেকার</h1><p>Google Form-এর রেসপন্স থেকে রঙিন রেজাল্ট কার্ড</p><br><a class="dev" href="https://t.me/saiful353" target="_blank" rel="noopener">Developed by MD Saiful Islam · Telegram @saiful353</a></header>
+<header><i>🏆</i><i>🎓</i><i>📚</i><i>⭐</i><div class="logo">🏅</div><h1>রেজাল্ট কার্ড মেকার</h1><p>Google Form-এর রেসপন্স থেকে রঙিন রেজাল্ট কার্ড</p><br><a class="dev" href="https://t.me/saiful353" target="_blank" rel="noopener">Developed by MD Saiful Islam · Telegram @saiful353</a><br><button id="install">📲 অ্যাপ ইনস্টল করুন</button></header>
 <main>
 <div class="panel">
 <label id="drop"><b>রেসপন্স শিটটি দিন</b><span id="fname">এখানে টেনে আনুন অথবা চেপে বেছে নিন (.xlsx / .csv)</span><input type="file" id="file" accept=".xlsx,.xls,.csv"></label>
@@ -84,16 +111,21 @@ canvas{max-width:680px;margin-left:auto;margin-right:auto}
 <label>সমান নম্বর হলে</label>
 <select id="tie"><option value="time">যে আগে জমা দিয়েছে সে আগে</option><option value="same">একই পজিশন</option></select>
 <label><input type="checkbox" id="first" checked> একজন একাধিকবার দিলে শুধু প্রথমটা ধরো</label>
+<details id="rm"><summary>কাউকে বাদ দিন (<span id="count">0</span> জন বাদ)</summary>
+<input id="find" placeholder="নাম বা কলেজ লিখে খুঁজুন"><div id="people"></div></details>
+<button id="undo" hidden>↩ শেষ বাদ দেওয়াটি ফেরত আনুন</button>
 <button id="png">সব ছবি ZIP ডাউনলোড</button>
 <button id="pdf">PDF ডাউনলোড</button>
 </div>
 </div>
 <div class="steps"><div><b>১. ফাইল দিন</b><br>রেসপন্স শিট আপলোড করুন</div><div><b>২. নাম লিখুন</b><br>পরীক্ষা ও বিষয় ঠিক করুন</div><div><b>৩. ডাউনলোড</b><br>ZIP (ছবি) বা PDF নামান</div></div>
+<p>কাউকে বাদ দিতে প্রিভিউতে তার পাশের ঘরে টিক দিন। এই ঘরগুলো ডাউনলোডে আসবে না।</p>
 <div id="out"></div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let rows=[],heads=[];
+let rows=[],heads=[],everyone=[];
+const removed=new Set();
 
 $('file').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
@@ -103,7 +135,7 @@ $('file').onchange=async e=>{
       ? XLSX.read(await f.text(),{type:'string',raw:true})
       : XLSX.read(await f.arrayBuffer());
     const data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
-    heads=data[0].map(String); rows=data.slice(1);
+    heads=data[0].map(String); rows=data.slice(1); removed.clear(); $('find').value='';
   }catch(err){alert('ফাইলটি পড়া যায়নি। Google Sheet থেকে .xlsx বা .csv ডাউনলোড করে দিন।');return}
   [['cName',/name|নাম/i],['cCollege',/college|কলেজ|institut/i],['cMark',/score|mark|নম্বর|স্কোর/i]].forEach(([id,re])=>{
     $(id).replaceChildren(...heads.map((h,i)=>new Option(h,i)));
@@ -112,7 +144,7 @@ $('file').onchange=async e=>{
   });
   $('opts').hidden=false; draw();
 };
-document.querySelectorAll('input:not(#file),select').forEach(el=>el.oninput=()=>rows.length&&draw());
+document.querySelectorAll('input:not(#file):not(#find),select').forEach(el=>el.oninput=()=>rows.length&&draw());
 
 ['dragover','dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{
   e.preventDefault();$('drop').classList.toggle('over',t==='dragover');
@@ -123,10 +155,12 @@ const num=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬
 
 function ranked(){
   const seen=new Set();
-  let list=rows.map(r=>({name:String(r[$('cName').value]).trim(),college:String(r[$('cCollege').value]).trim(),mark:num(r[$('cMark').value])}))
+  let list=rows.map((r,id)=>({id,name:String(r[$('cName').value]).trim(),college:String(r[$('cCollege').value]).trim(),mark:num(r[$('cMark').value])}))
     .filter(p=>p.name&&!isNaN(p.mark));
   if($('first').checked)list=list.filter(p=>{const k=(p.name+'|'+p.college).toLowerCase();return !seen.has(k)&&seen.add(k)});
-  list.sort((a,b)=>b.mark-a.mark); // stable: শিটের ক্রম = জমার ক্রম
+  list.sort((a,b)=>b.mark-a.mark);
+  everyone=list.slice();
+  list=list.filter(p=>!removed.has(p.id)); // stable: শিটের ক্রম = জমার ক্রম
   list.forEach((p,i)=>p.pos=$('tie').value==='same'&&i&&list[i-1].mark===p.mark?list[i-1].pos:i+1);
   return list;
 }
@@ -186,10 +220,11 @@ function table(c,list,y){
     box(c,414,ry,70,50,[0,0,end,0],i%2?'#d9f2e6':'#c6ebd8');
     box(c,340,ry,74,50,0,i%2?'#fff4d1':'#ffedb3');
     c.fillStyle='#cfe3d9';c.fillRect(16,ry,468,1);
-    text(c,String(p.pos),449,m,19,'#0f6b47',48,'center',700);
+    text(c,String(p.pos||'—'),449,m,19,'#0f6b47',48,'center',700);
     full(c,p.name,30,m-9,17,'#10291f',300,'left',700);
     full(c,p.college,30,m+13,13,'#5a7569',300,'left',500);
     text(c,String(p.mark),377,m,22,'#7a4b00',62,'center',700);
+    if(removed.has(p.id)){c.fillStyle='rgba(255,255,255,.72)';c.fillRect(16,ry+1,468,49)}
   });
 }
 
@@ -221,31 +256,66 @@ function banner(c,exam,sub){
   c.quadraticCurveTo(345,93,366,83);c.quadraticCurveTo(348,100,295,95);c.quadraticCurveTo(225,86,150,95);c.fill();
 }
 
-async function draw(){
-  await document.fonts.load("30px Anton").catch(()=>{});
-  await art.decode().catch(()=>{});
-  await Promise.all([500,600,700].map(w=>document.fonts.load(`${w} 16px 'Hind Siliguri'`,'অA'))).catch(()=>{});
-  const list=ranked(), pages=[list.slice(0,11)];
-  for(let i=11;i<list.length;i+=10)pages.push(list.slice(i,i+10));
-  $('out').replaceChildren();
-  if(!list.length){$('out').textContent='কোনো ফলাফল পাওয়া যায়নি। কলামগুলো ঠিক আছে কিনা দেখুন।';return}
-  pages.forEach((part,n)=>{
+function people(){
+  const q=$('find').value.trim().toLowerCase();
+  $('count').textContent=removed.size;
+  $('undo').hidden=!removed.size;
+  $('people').replaceChildren(...everyone.filter(p=>(p.name+' '+p.college).toLowerCase().includes(q)).map(p=>{
+    const l=document.createElement('label'),b=document.createElement('input');
+    b.type='checkbox';b.checked=removed.has(p.id);
+    b.onchange=()=>{b.checked?removed.add(p.id):removed.delete(p.id);draw()};
+    l.append(b,` ${p.name} — ${p.college} (${p.mark})`);return l;
+  }));
+}
+
+// preview=true হলে বাদ দেওয়া নাম হালকা দেখায়; ডাউনলোডে থাকে না
+function build(preview){
+  const list=ranked(),top=list.slice(0,3),ids=new Set(top.map(p=>p.id));
+  const rest=(preview?everyone:list).filter(p=>!ids.has(p.id));
+  if(!top.length&&!rest.length)return [];
+  const pages=[rest.slice(0,8)];
+  for(let i=8;i<rest.length;i+=10)pages.push(rest.slice(i,i+10));
+  return pages.map((part,n)=>{
     const cv=document.createElement('canvas');cv.width=1500;cv.height=2100;
     const c=cv.getContext('2d');c.scale(3,3);
     c.fillStyle='#ffffff';c.fillRect(0,0,500,700);
     banner(c,$('exam').value,$('subject').value);
     if(n===0){
-      podium(c,part.slice(0,3));
-      if(part.length>3)table(c,part.slice(3),252);
+      podium(c,top);
+      if(part.length)table(c,part,252);
     }else table(c,part,116);
     text(c,`Page ${n+1} of ${pages.length}`,250,690,10,'#7a998a',200);
-    $('out').append(cv);
+    return {cv,part,n,top};
   });
 }
 
+async function draw(){
+  await document.fonts.load("30px Anton").catch(()=>{});
+  await art.decode().catch(()=>{});
+  await Promise.all([500,600,700].map(w=>document.fonts.load(`${w} 16px 'Hind Siliguri'`,'অA'))).catch(()=>{});
+  const pages=build(true);
+  people();
+  if(!pages.length){$('out').textContent='কোনো ফলাফল পাওয়া যায়নি। কলামগুলো ঠিক আছে কিনা দেখুন।';return}
+  $('out').replaceChildren(...pages.map(({cv,part,n,top})=>{
+    const wrap=document.createElement('div');wrap.className='page';wrap.append(cv);
+    const tick=(p,x,y)=>{
+      const b=document.createElement('input');b.type='checkbox';b.className='tick';
+      b.checked=removed.has(p.id);
+      b.title=b.ariaLabel=p.name+' কে বাদ দিন';
+      b.style.left=x/5+'%';b.style.top=y/7+'%';
+      b.onchange=()=>{b.checked?removed.add(p.id):removed.delete(p.id);draw()};
+      wrap.append(b);
+    };
+    if(n===0)top.forEach((p,i)=>tick(p,[310,154,466][i],122));
+    part.forEach((p,i)=>tick(p,17,(n===0?307:171)+i*50));
+    return wrap;
+  }));
+}
+
+const final=()=>build(false).map(p=>p.cv);
 $('png').onclick=async()=>{
-  const list=[...document.querySelectorAll('canvas')];
-  if(!list.length)return;
+  const list=final();
+  if(!list.length)return alert('ডাউনলোড করার মতো কোনো নাম নেই।');
   const zip=new JSZip();
   for(const [i,cv] of list.entries())
     zip.file(`result-${i+1}.png`,await new Promise(r=>cv.toBlob(r,'image/png')));
@@ -256,7 +326,7 @@ $('png').onclick=async()=>{
 };
 $('pdf').onclick=()=>{
   const doc=new jspdf.jsPDF({unit:'px',format:[500,700],hotfixes:['px_scaling']});
-  document.querySelectorAll('canvas').forEach((cv,i)=>{
+  final().forEach((cv,i)=>{
     if(i)doc.addPage([500,700]);
     doc.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,500,700);
   });
@@ -278,6 +348,20 @@ subjects.forEach(t=>{
 });
 $('subject').addEventListener('input',()=>$('dd').querySelector('summary').textContent=$('subject').value||'বিষয় বেছে নিন');
 $('subject').addEventListener('input',()=>$('subs').querySelectorAll('input').forEach(o=>o.checked=o.value===$('subject').value));
+$('find').oninput=people;
+$('undo').onclick=()=>{removed.delete([...removed].pop());draw()};
+</script>
+<script>
+let prompter=null;
+const btn=document.getElementById('install');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)btn.hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompter=e});
+addEventListener('appinstalled',()=>btn.hidden=true);
+btn.onclick=async()=>{
+  if(prompter){prompter.prompt();await prompter.userChoice;prompter=null;return}
+  alert('ব্রাউজারের মেনু খুলে "Install app" বা "Add to Home screen" বেছে নিন। iPhone-এ Safari-র Share বোতাম থেকে "Add to Home Screen" চাপুন।');
+};
 </script>
 </body>
 </html>
